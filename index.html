@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TECHSETU — Smart Citizen Assistance and Awareness of Digital World</title>
+  <meta name="description" content="TECHSETU: Smart Citizen Assistance — All Essential Services at One Place in Marathi, Hindi, and English for senior citizens, rural citizens, and beginners." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Bar: Language Selector at TOP-LEFT Corner + Senior Accessibility Tools -->
+  <div class="top-utility">
+    <div class="container top-utility-inner">
+      <!-- Top-Left Language Selector -->
+      <div class="lang-box" role="group" aria-label="Language Selector">
+        <span class="lang-box-label" data-i18n="langLabel">Language:</span>
+        <div class="lang-pills">
+          <button type="button" class="lang-btn" data-lang="mr">मराठी</button>
+          <button type="button" class="lang-btn" data-lang="hi">हिन्दी</button>
+          <button type="button" class="lang-btn active" data-lang="en">English</button>
+        </div>
+      </div>
+
+      <!-- Senior Citizen Accessibility Controls -->
+      <div class="senior-tools">
+        <span class="lang-box-label" data-i18n="fontLabel">Text:</span>
+        <button type="button" class="tool-btn active" data-font="1" data-i18n="fontNormal" aria-label="Normal text size">A</button>
+        <button type="button" class="tool-btn" data-font="1.12" data-i18n="fontLarge" aria-label="Large text size">A+</button>
+        <button type="button" class="tool-btn" data-font="1.24" data-i18n="fontXL" aria-label="Extra large text size">A++</button>
+        <button type="button" class="tool-btn" id="contrastToggleBtn" data-i18n="contrastBtn" aria-pressed="false">High Contrast</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="project-strip" data-i18n="projectBanner">
+      TECHSETU: Connecting Citizens with the Technology in the Age of AI
+    </div>
+    <div class="container header-main">
+      <button type="button" class="brand" data-nav="home" aria-label="Go to Home">
+        <svg class="brand-logo" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="52" height="52" rx="14" fill="#155EEF" />
+          <path d="M10 34C15 22 37 22 42 34" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" />
+          <path d="M10 38H42" stroke="#4ADE80" stroke-width="3.8" stroke-linecap="round" />
+          <circle cx="26" cy="16" r="4.5" fill="#4ADE80" />
+          <path d="M26 20.5V34" stroke="#DBEAFE" stroke-width="2.5" stroke-linecap="round" />
+        </svg>
+        <div>
+          <span class="brand-title" data-i18n="siteName">Smart Citizen Assistance</span>
+          <span class="brand-sub" data-i18n="siteSubtitle">Awareness of the Digital World</span>
+        </div>
+      </button>
+
+      <nav class="header-nav" aria-label="Primary Navigation">
+        <button type="button" class="nav-pill active" data-nav="home" data-i18n="navHome">Home</button>
+        <button type="button" class="nav-pill" data-nav="schemes" data-i18n="navSchemes">Gov Schemes</button>
+        <button type="button" class="nav-pill" data-nav="healthcare" data-i18n="navHealth">Healthcare</button>
+        <button type="button" class="nav-pill" data-nav="education" data-i18n="navEducation">Education</button>
+        <button type="button" class="nav-pill" data-nav="payments" data-i18n="navPayments">Digital Payments</button>
+        <button type="button" class="nav-pill" data-nav="shopping" data-i18n="navShopping">Online Shopping</button>
+        <button type="button" class="nav-pill" data-nav="services" data-i18n="navServices">Essential Services</button>
+      </nav>
+    </div>
+
+    <!-- Active Voice Reading Bar -->
+    <div class="voice-status-bar" id="voiceStatusBar">
+      <div class="container voice-status-inner">
+        <span id="voiceStatusText">Reading aloud...</span>
+        <button type="button" class="tool-btn" id="stopVoiceBtn" data-i18n="voiceStop">Stop Voice</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== HOME VIEW ==================== -->
+    <section class="view-section active" id="view-home">
+      <div class="container">
+        <!-- Hero Box -->
+        <div class="hero-box">
+          <div class="hero-top-badges">
+            <span class="badge badge-blue" data-i18n="lastUpdatedGlobal">Information verified &amp; last updated: December 2026</span>
+            <span class="badge badge-green" data-i18n="safetyPromiseBadge">We NEVER ask for your Bank PIN, UPI PIN, OTP, or Passwords</span>
+          </div>
+          <h1 data-i18n="heroHeading">All Essential Services at One Place</h1>
+          <p class="hero-tagline" data-i18n="tagline">One Platform, Multiple Services – Making Digital India Easier for Everyone.</p>
+          <p class="hero-intro" data-i18n="heroIntro">
+            Designed especially for senior citizens, rural citizens, and first-time smartphone users. Get simple step-by-step instructions, verified government scheme details, healthcare support, safe UPI payment steps, and trusted shopping guidance in Marathi, Hindi, and English.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-blue" id="heroSpeakBtn" data-i18n="heroSpeakBtn">Listen to Welcome Guide</button>
+            <button type="button" class="btn btn-green" data-nav="schemes" data-i18n="cardSchemesTitle">Government Schemes</button>
+            <button type="button" class="btn btn-outline" data-nav="payments" data-i18n="cardPaymentsTitle">Digital Payment Guide</button>
+          </div>
+        </div>
+
+        <!-- Smart Search Bar -->
+        <div class="search-panel">
+          <label for="globalSearchInput" data-i18n="searchTitle">Search Any Scheme, Service, or Digital Guide</label>
+          <div class="search-row">
+            <input type="search" id="globalSearchInput" class="search-input" data-i18n-placeholder="searchPlaceholder" placeholder="Search e.g. Pension, Ayushman Card, MahaDBT, UPI QR, Amazon, Aadhaar, IRCTC..." />
+            <button type="button" class="btn btn-outline" id="clearSearchBtn" data-i18n="searchClear">Clear</button>
+          </div>
+          <div class="search-results" id="searchResultsWrap">
+            <strong data-i18n="searchResultsHeading">Matching Results</strong>
+            <div class="search-results-grid" id="searchResultsGrid"></div>
+          </div>
+        </div>
+
+        <!-- 6 Large Easy-to-Understand Service Cards -->
+        <div class="section-heading">
+          <h2 data-i18n="servicesGridHeading">Choose a Service to Get Step-by-Step Help</h2>
+          <p data-i18n="servicesGridSub">Tap any large card below to open simple numbered instructions and official links.</p>
+        </div>
+
+        <div class="six-services-grid">
+          <button type="button" class="service-big-card" data-nav="schemes">
+            <div class="service-icon-wrap" aria-hidden="true">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+            </div>
+            <h3 data-i18n="cardSchemesTitle">Government Schemes</h3>
+            <p data-i18n="cardSchemesDesc">Central &amp; Maharashtra schemes, senior citizen pensions, eligibility, documents &amp; official portals.</p>
+            <span class="service-card-arrow" data-i18n="btnOpenSection">Open Guide →</span>
+          </button>
+
+          <button type="button" class="service-big-card green-accent" data-nav="healthcare">
+            <div class="service-icon-wrap" aria-hidden="true">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            </div>
+            <h3 data-i18n="cardHealthTitle">Healthcare Services</h3>
+            <p data-i18n="cardHealthDesc">PM Ayushman Card, MJPJAY Maharashtra, government hospitals &amp; online OPD booking.</p>
+            <span class="service-card-arrow" data-i18n="btnOpenSection">Open Guide →</span>
+          </button>
+
+          <button type="button" class="service-big-card" data-nav="education">
+            <div class="service-icon-wrap" aria-hidden="true">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            </div>
+            <h3 data-i18n="cardEducationTitle">Education Services</h3>
+            <p data-i18n="cardEducationDesc">NSP &amp; MahaDBT scholarships, student financial aid, admissions &amp; free learning portals.</p>
+            <span class="service-card-arrow" data-i18n="btnOpenSection">Open Guide →</span>
+          </button>
+
+          <button type="button" class="service-big-card green-accent" data-nav="payments">
+            <div class="service-icon-wrap" aria-hidden="true">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM17 17h4v4h-4z"/></svg>
+            </div>
+            <h3 data-i18n="cardPaymentsTitle">Digital Payment Guide</h3>
+            <p data-i18n="cardPaymentsDesc">How to use UPI apps, scan QR codes, check payment status &amp; stay safe from fraud.</p>
+            <span class="service-card-arrow" data-i18n="btnOpenSection">Open Guide →</span>
+          </button>
+
+          <button type="button" class="service-big-card" data-nav="shopping">
+            <div class="service-icon-wrap" aria-hidden="true">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            </div>
+            <h3 data-i18n="cardShoppingTitle">Online Shopping Assistance</h3>
+            <p data-i18n="cardShoppingDesc">Learn to search, compare prices, order, track delivery, return items &amp; shop safely.</p>
+            <span class="service-card-arrow" data-i18n="btnOpenSection">Open Guide →</span>
+          </button>
+
+          <button type="button" class="service-big-card green-accent" data-nav="services">
+            <div class="service-icon-wrap" aria-hidden="true">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="14" y2="13"/></svg>
+            </div>
+            <h3 data-i18n="cardEssentialTitle">Other Essential Services</h3>
+            <p data-i18n="cardEssentialDesc">Aadhaar, PAN card, online electricity bills, IRCTC railway booking &amp; certificates.</p>
+            <span class="service-card-arrow" data-i18n="btnOpenSection">Open Guide →</span>
+          </button>
+        </div>
+
+        <!-- Fraud Alert Banner -->
+        <div class="scam-alert-box">
+          <h3 data-i18n="scamAlertBoxTitle">Safety Rule: Protect Your Money &amp; Privacy</h3>
+          <p data-i18n="scamAlertBoxText">
+            TechSetu Smart Citizen Assistance NEVER collects your OTP, ATM PIN, UPI PIN, Aadhaar OTP, or bank password. Beware of fake lottery SMS, unknown APK files, or callers claiming to block your KYC.
+          </p>
+        </div>
+
+        <!-- Help & Guidance Section -->
+        <div class="help-panel">
+          <div class="section-heading" style="margin-bottom: 10px;">
+            <h2 data-i18n="helpHeading">Need Help Using This Platform?</h2>
+            <p data-i18n="helpSub">Simple tips for senior citizens and first-time smartphone users</p>
+          </div>
+
+          <div class="help-steps-grid">
+            <div class="help-step-card">
+              <h3 data-i18n="helpStep1Title">1. Pick Your Language</h3>
+              <p data-i18n="helpStep1Desc">Use the Marathi, Hindi, or English buttons at the top-left anytime.</p>
+            </div>
+            <div class="help-step-card">
+              <h3 data-i18n="helpStep2Title">2. Tap Any Big Card or Search</h3>
+              <p data-i18n="helpStep2Desc">Follow the numbered steps (1, 2, 3...) and tap 'Listen' if you prefer audio guidance.</p>
+            </div>
+            <div class="help-step-card">
+              <h3 data-i18n="helpStep3Title">3. Use Only Official Links</h3>
+              <p data-i18n="helpStep3Desc">Blue/Green links open genuine .gov.in or trusted websites safely in a new tab.</p>
+            </div>
+          </div>
+
+          <h3 style="margin: 0 0 6px; color: var(--blue-dark);" data-i18n="helplineHeading">Important Citizen &amp; Senior Helplines</h3>
+          <div class="helplines-grid" id="helplinesGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== DETAIL SERVICE VIEW ==================== -->
+    <section class="view-section" id="view-detail">
+      <div class="container">
+        <div class="detail-nav-bar">
+          <button type="button" class="btn btn-outline" data-nav="home">
+            ← <span data-i18n="navBack">Back to Home</span>
+          </button>
+          <button type="button" class="btn btn-blue" data-nav="home">
+            <span data-i18n="navHome">Home</span>
+          </button>
+        </div>
+
+        <div class="detail-header-card">
+          <h1 id="detailTitle"></h1>
+          <p id="detailSubtitle"></p>
+        </div>
+
+        <div class="scam-alert-box">
+          <h3 data-i18n="scamAlertBoxTitle">Safety Rule: Protect Your Money &amp; Privacy</h3>
+          <p data-i18n="scamAlertBoxText"></p>
+        </div>
+
+        <!-- Optional Filters (Shown on Schemes View) -->
+        <div class="filter-bar" id="detailFilterBar" style="display: none;">
+          <button type="button" class="filter-btn active" data-filter="all" data-i18n="filterAll">All</button>
+          <button type="button" class="filter-btn" data-filter="central" data-i18n="filterCentral">Central Gov</button>
+          <button type="button" class="filter-btn" data-filter="maharashtra" data-i18n="filterMaharashtra">Maharashtra State</button>
+          <button type="button" class="filter-btn" data-filter="senior" data-i18n="filterSenior">Senior Citizens</button>
+        </div>
+
+        <div class="guide-cards-list" id="detailCardsList"></div>
+
+        <!-- Trusted Shopping Platforms (Shown only on Shopping View) -->
+        <div class="platforms-panel" id="trustedPlatformsPanel" style="display: none;">
+          <h3 style="margin: 0 0 6px; color: var(--blue-dark);" data-i18n="trustedPlatformsHeading">Trusted Online Shopping Platforms</h3>
+          <p style="margin: 0; color: var(--text-muted); font-size: 0.94rem;" data-i18n="trustedPlatformsNote">
+            Always check the website address carefully before entering delivery or payment details.
+          </p>
+          <div class="platforms-grid" id="trustedPlatformsGrid"></div>
+        </div>
+
+        <div class="bottom-back-wrap">
+          <button type="button" class="btn btn-blue" data-nav="home">
+            ← <span data-i18n="navBack">Back to Home</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-title" data-i18n="siteName">Smart Citizen Assistance</div>
+      <p style="margin: 0;" data-i18n="footerDesc">
+        TECHSETU: Connecting Citizens with the Technology in the Age of AI — Smart Citizen Assistance and Awareness of Digital World.
+      </p>
+      <div class="footer-disclaimer" data-i18n="footerDisclaimer">
+        Educational &amp; citizen-assistance portal prioritizing official Government of India (.gov.in) and Maharashtra State (.maharashtra.gov.in) links. Always verify scheme terms on the official portal.
+      </div>
+    </div>
+  </footer>
+
+  <script src="i18n.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
